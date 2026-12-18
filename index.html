@@ -1,22 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SA PERFUMERY | Unleash Your Scent with a Smile</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
-  <!-- Navigation -->
+  <!-- ================= NAVIGATION ================= -->
   <header class="navbar">
     <div class="nav-container">
+
       <a href="#" class="brand" onclick="switchView('store'); return false;">
         <img src="logo.jpeg" alt="SA Perfumery Logo" class="brand-logo" onerror="this.style.display='none'" />
+
         <div class="brand-text">
           <span class="brand-title">SA PERFUMERY</span>
           <span class="brand-tagline">Unleash Your Scent with a Smile</span>
@@ -24,33 +30,55 @@
       </a>
 
       <nav class="nav-links">
-        <button class="nav-btn active" id="nav-store" onclick="switchView('store')">Collection</button>
-        <button type="button" class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Switch Light or Dark Theme" title="Switch Light / Dark Theme">
+        <button class="nav-btn active" id="nav-store" onclick="switchView('store')">
+          Collection
+        </button>
+
+        <button type="button" class="theme-toggle-btn" id="theme-toggle"
+          onclick="toggleTheme()"
+          aria-label="Switch Light or Dark Theme"
+          title="Switch Light / Dark Theme">
           <span id="theme-icon">&#9788;</span>
         </button>
+
         <button class="cart-trigger" onclick="toggleCart(true)">
           <span>Bag</span>
           <span class="cart-badge" id="cart-count">0</span>
         </button>
       </nav>
+
     </div>
   </header>
 
+
   <!-- ================= CUSTOMER STOREFRONT VIEW ================= -->
   <main id="store-view">
+
     <section class="hero">
       <div class="hero-content">
+
         <p class="eyebrow">CURATED EXTRAITS &amp; EAUX DE PARFUM</p>
+
         <h1>Signature Scents Crafted to Linger.</h1>
-        <p class="hero-subtitle">Explore our private collection of opulent ouds, warm ambers, and crisp botanicals. Reserve your bottles online for direct concierge fulfillment.</p>
+
+        <p class="hero-subtitle">
+          Explore our private collection of opulent ouds, warm ambers,
+          and crisp botanicals. Reserve your bottles online for direct
+          concierge fulfillment.
+        </p>
+
         <a href="#catalog" class="btn-gold">Explore Collection</a>
+
       </div>
     </section>
 
+
     <!-- Catalog & Scent Filters -->
     <section id="catalog" class="catalog-section">
+
       <div class="section-header">
         <h2>The Collection</h2>
+
         <div class="filter-bar" id="filter-bar">
           <button class="filter-pill active" data-family="All">All Scents</button>
           <button class="filter-pill" data-family="Woody & Oud">Woody &amp; Oud</button>
@@ -63,51 +91,86 @@
       <div class="product-grid" id="product-grid">
         <!-- Populated dynamically via app.js -->
       </div>
+
     </section>
+
   </main>
 
-  <!-- ================= ADMIN INVENTORY VIEW (STAFF ONLY) ================= -->
+
+  <!-- ================= ADMIN INVENTORY VIEW ================= -->
   <main id="admin-view" class="hidden">
+
     <section class="admin-section">
+
       <div class="admin-header">
+
         <div>
           <p class="eyebrow">STAFF &amp; SHOP OWNER PORTAL</p>
           <h2>Manage Perfumes &amp; Orders</h2>
         </div>
+
         <div class="admin-actions">
-          <button class="btn-outline" onclick="switchView('store')">View Customer Shop</button>
-          <button class="btn-outline" onclick="toggleChangePinModal(true)">Change Staff PIN</button>
-          <button class="btn-gold" onclick="toggleAddProductModal(true)">+ Add New Perfume</button>
-          <button class="btn-outline danger-outline" onclick="logoutStaff()">Lock / Log Out</button>
+
+          <button class="btn-outline" onclick="switchView('store')">
+            View Customer Shop
+          </button>
+
+          <button class="btn-outline" onclick="sendAdminPasswordReset()">
+            Reset Password
+          </button>
+
+          <button class="btn-gold" onclick="toggleAddProductModal(true)">
+            + Add New Perfume
+          </button>
+
+          <button class="btn-outline danger-outline" onclick="logoutStaff()">
+            Lock / Log Out
+          </button>
+
         </div>
+
       </div>
+
 
       <!-- KPI Strip -->
       <div class="kpi-grid">
+
         <div class="kpi-card">
           <span class="kpi-label">Total Perfumes</span>
           <strong class="kpi-value" id="kpi-total-products">0</strong>
         </div>
+
         <div class="kpi-card">
           <span class="kpi-label">Bottles in Stock</span>
           <strong class="kpi-value" id="kpi-total-stock">0</strong>
         </div>
+
         <div class="kpi-card">
           <span class="kpi-label">Low / Sold Out</span>
           <strong class="kpi-value warning" id="kpi-low-stock">0</strong>
         </div>
+
         <div class="kpi-card">
           <span class="kpi-label">Customer Orders</span>
           <strong class="kpi-value" id="kpi-total-orders">0</strong>
         </div>
+
       </div>
+
 
       <!-- Inventory Management Table -->
       <div class="admin-panel">
+
         <h3>Change Prices, Stock Numbers &amp; Photos</h3>
-        <p class="panel-hint">Type a new price or bottle count in the boxes below and it updates both staff and customer views automatically.</p>
+
+        <p class="panel-hint">
+          Type a new price or bottle count in the boxes below and it
+          updates both staff and customer views automatically.
+        </p>
+
         <div class="table-wrapper">
           <table class="admin-table">
+
             <thead>
               <tr>
                 <th>Photo</th>
@@ -120,34 +183,55 @@
                 <th>Actions</th>
               </tr>
             </thead>
+
             <tbody id="admin-inventory-body">
               <!-- Populated dynamically -->
             </tbody>
+
           </table>
         </div>
+
       </div>
+
 
       <!-- Recent Orders Log -->
       <div class="admin-panel">
+
         <div class="panel-header-row">
+
           <div>
             <h3>Customer Orders</h3>
-            <p class="panel-hint">Remove orders once fulfilled and delivered to keep the active queue clean.</p>
+            <p class="panel-hint">
+              Remove orders once fulfilled and delivered to keep the
+              active queue clean.
+            </p>
           </div>
-          <button type="button" class="btn-outline danger-outline" id="clear-orders-btn" onclick="clearAllOrders()">
+
+          <button type="button"
+            class="btn-outline danger-outline"
+            id="clear-orders-btn"
+            onclick="clearAllOrders()">
             Clear All Orders
           </button>
+
         </div>
+
         <div id="admin-orders-list" class="orders-log">
           <!-- Populated dynamically -->
         </div>
+
       </div>
+
     </section>
+
   </main>
 
-  <!-- ================= SLIDE-OVER CART & CHECKOUT DRAWER ================= -->
+
+  <!-- ================= CART & CHECKOUT DRAWER ================= -->
   <div class="overlay hidden" id="cart-overlay" onclick="toggleCart(false)"></div>
+
   <aside class="cart-drawer" id="cart-drawer">
+
     <div class="drawer-header">
       <h3>Your Selection</h3>
       <button class="close-btn" onclick="toggleCart(false)">&times;</button>
@@ -158,31 +242,45 @@
     </div>
 
     <div class="drawer-footer" id="drawer-footer">
+
       <div class="subtotal-row">
         <span>Estimated Total</span>
         <strong id="cart-total">GH&#8373;0.00</strong>
       </div>
-      <p class="checkout-note">No payment card required online. Submit your order below and our team will confirm delivery &amp; payment details.</p>
 
+      <p class="checkout-note">
+        No payment card required online. Submit your order below and
+        our team will confirm delivery &amp; payment details.
+      </p>
+
+
+      <!-- Customer Guest Checkout -->
       <form id="order-form" onsubmit="submitOrder(event)">
+
         <div class="form-group">
           <label for="cust-name">Full Name *</label>
           <input type="text" id="cust-name" required placeholder="e.g. Amara Mensah" />
         </div>
+
         <div class="form-row">
+
           <div class="form-group">
             <label for="cust-phone">Phone / WhatsApp *</label>
             <input type="tel" id="cust-phone" required placeholder="024 123 4567" />
           </div>
+
           <div class="form-group">
             <label for="cust-email">Email Address *</label>
             <input type="email" id="cust-email" required placeholder="you@example.com" />
           </div>
+
         </div>
+
         <div class="form-group">
           <label for="cust-address">Delivery Address / Area *</label>
           <input type="text" id="cust-address" required placeholder="e.g. East Legon, Accra" />
         </div>
+
         <div class="form-group">
           <label for="cust-notes">Order Notes (Optional)</label>
           <textarea id="cust-notes" rows="2" placeholder="Gift wrap, preferred delivery window..."></textarea>
@@ -191,63 +289,91 @@
         <button type="submit" class="btn-gold full-width" id="submit-order-btn">
           Place Order Request
         </button>
+
       </form>
+
     </div>
+
   </aside>
 
-  <!-- ================= STAFF LOGIN PIN MODAL ================= -->
+
+  <!-- ================= STAFF LOGIN MODAL ================= -->
   <div class="modal hidden" id="pin-modal">
+
     <div class="modal-card">
+
       <h3>Staff Login</h3>
-      <p>Enter your staff PIN/password to manage prices, stock counts, and customer orders.</p>
-      <input type="password" id="admin-pin-input" maxlength="16" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPin()" />
-      <p class="error-text hidden" id="pin-error">Wrong PIN/password. Please try again.</p>
-      <div class="modal-actions">
-        <button type="button" class="btn-outline" onclick="closePinModal()">Cancel</button>
-        <button type="button" class="btn-gold" onclick="verifyAdminPin()">Open Dashboard</button>
-      </div>
+
+      <p>
+        Sign in with your authorised shop administrator account.
+      </p>
+
+      <form id="admin-login-form" onsubmit="verifyAdminPin(event)">
+
+        <div class="form-group">
+          <label for="admin-email-input">Email Address</label>
+
+          <input
+            type="email"
+            id="admin-email-input"
+            required
+            placeholder="Enter admin email"
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="admin-pin-input">Password</label>
+
+          <input
+            type="password"
+            id="admin-pin-input"
+            required
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          />
+        </div>
+
+        <p class="error-text hidden" id="pin-error"></p>
+
+        <div class="modal-actions">
+
+          <button type="button" class="btn-outline" onclick="closePinModal()">
+            Cancel
+          </button>
+
+          <button type="submit" class="btn-gold">
+            Sign In
+          </button>
+
+        </div>
+
+      </form>
+
     </div>
+
   </div>
 
-  <!-- ================= CHANGE STAFF PIN / PASSWORD MODAL ================= -->
-  <div class="modal hidden" id="change-pin-modal">
-    <div class="modal-card">
-      <h3>Change Staff PIN / Password</h3>
-      <p>Update your login PIN/password for the shop management dashboard.</p>
-      <form id="change-pin-form" onsubmit="handleChangePin(event)">
-        <div class="form-group">
-          <label for="current-pin-input">Current PIN / Password *</label>
-          <input type="password" id="current-pin-input" required placeholder="Enter current PIN" />
-        </div>
-        <div class="form-group">
-          <label for="new-pin-input">New PIN / Password (min. 4 characters) *</label>
-          <input type="password" id="new-pin-input" minlength="4" maxlength="16" required placeholder="Enter new PIN" />
-        </div>
-        <div class="form-group">
-          <label for="confirm-pin-input">Confirm New PIN / Password *</label>
-          <input type="password" id="confirm-pin-input" minlength="4" maxlength="16" required placeholder="Re-enter new PIN" />
-        </div>
-        <p class="error-text hidden" id="change-pin-error"></p>
-        <div class="modal-actions">
-          <button type="button" class="btn-outline" onclick="toggleChangePinModal(false)">Cancel</button>
-          <button type="submit" class="btn-gold">Update PIN</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- ================= ADD PRODUCT MODAL ================= -->
   <div class="modal hidden" id="add-product-modal">
+
     <div class="modal-card">
+
       <h3>Add New Perfume</h3>
+
       <form id="add-product-form" onsubmit="handleAddProduct(event)">
+
         <div class="form-group">
           <label>Perfume Name *</label>
           <input type="text" id="new-name" required placeholder="e.g. Royal Saffron Elixir" />
         </div>
+
         <div class="form-row">
+
           <div class="form-group">
             <label>Category *</label>
+
             <select id="new-family">
               <option value="Woody & Oud">Woody &amp; Oud</option>
               <option value="Amber & Spicy">Amber &amp; Spicy</option>
@@ -255,59 +381,105 @@
               <option value="Fresh & Citrus">Fresh &amp; Citrus</option>
             </select>
           </div>
+
           <div class="form-group">
             <label>Bottle Size *</label>
             <input type="text" id="new-size" required value="100ml EDP" />
           </div>
+
         </div>
+
         <div class="form-row">
+
           <div class="form-group">
             <label>Price (GH&#8373;) *</label>
             <input type="number" id="new-price" step="0.01" min="1" required placeholder="450" />
           </div>
+
           <div class="form-group">
             <label>How Many Bottles? *</label>
             <input type="number" id="new-stock" min="0" required placeholder="15" />
           </div>
+
         </div>
+
         <div class="form-group">
           <label>Scent Description *</label>
           <input type="text" id="new-notes" required placeholder="Bergamot, Damask Rose, Aged Oud" />
         </div>
+
         <div class="form-group">
           <label>Choose Photo From Phone / Computer</label>
           <input type="file" id="new-image-file" accept="image/*" />
         </div>
+
         <div class="form-group">
           <label>Or Paste Photo Link (Optional)</label>
           <input type="url" id="new-image-url" placeholder="https://..." />
         </div>
+
         <div class="modal-actions">
-          <button type="button" class="btn-outline" onclick="toggleAddProductModal(false)">Cancel</button>
-          <button type="submit" class="btn-gold">Save Perfume</button>
+
+          <button type="button" class="btn-outline" onclick="toggleAddProductModal(false)">
+            Cancel
+          </button>
+
+          <button type="submit" class="btn-gold">
+            Save Perfume
+          </button>
+
         </div>
+
       </form>
+
     </div>
+
   </div>
 
-  <!-- Hidden file input for updating an existing product's photo in Staff view -->
+
+  <!-- Hidden file input for updating an existing product's photo -->
   <input type="file" id="update-photo-input" accept="image/*" class="hidden" />
+
 
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden"></div>
 
+
+  <!-- ================= FOOTER ================= -->
   <footer class="footer">
+
     <p>&copy; 2026 SA PERFUMERY. Unleash Your Scent with a Smile.</p>
-    <p class="footer-sub">Location: Dawhenya &bull; Call / WhatsApp: <a href="tel:+233593550459" class="footer-contact-link">0593550459</a></p>
-    <p class="footer-sub">Concierge Inquiries: saperfumery353@gmail.com</p>
-    <p class="staff-link-wrap">
-      <button type="button" class="staff-login-link" onclick="openAdminGate()">Staff Login</button>
+
+    <p class="footer-sub">
+      Location: Dawhenya &bull; Call / WhatsApp:
+      <a href="tel:+233593550459" class="footer-contact-link">0593550459</a>
     </p>
+
+    <p class="footer-sub">
+      Concierge Inquiries: saperfumery353@gmail.com
+    </p>
+
+    <p class="staff-link-wrap">
+      <button type="button" class="staff-login-link" onclick="openAdminGate()">
+        Staff Login
+      </button>
+    </p>
+
   </footer>
 
+
+  <!-- ================= FIREBASE SDKs ================= -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <!-- EmailJS -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Main Application -->
   <script src="app.js"></script>
+
 </body>
 </html>
